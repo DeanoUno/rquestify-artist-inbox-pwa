@@ -15,7 +15,7 @@ function id(s: string) {
 export function getMockEvents(artistId: string): InboxEvent[] {
   const now = Date.now();
 
-  return [
+  const events: InboxEvent[] = [
     {
       eventId: id("req"),
       artistId,
@@ -47,5 +47,7 @@ export function getMockEvents(artistId: string): InboxEvent[] {
         note: "You guys sounded amazing tonight!"
       }
     }
-  ].sort((a, b) => (a.ts < b.ts ? 1 : -1));
+  ];
+
+  return events.sort((a, b) => (a.ts < b.ts ? 1 : -1));
 }
